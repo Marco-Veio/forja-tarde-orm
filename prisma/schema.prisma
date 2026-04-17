@@ -19,6 +19,8 @@ model Alunos {
   cpf    String  @unique
   genero String?
   email  String  @unique
+
+  cursos Cursos[]
 }
 
 model Cursos {
@@ -26,4 +28,6 @@ model Cursos {
   nome      String @unique
   descricao String
   duracao   Int
+
+  alunos Alunos[]
 }

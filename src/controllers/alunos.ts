@@ -29,7 +29,11 @@ export default {
 
   list: async (request: Request, response: Response) => {
     try {
-      const alunos = await prisma.alunos.findMany();
+      const alunos = await prisma.alunos.findMany({
+        include: {
+          cursos: true,
+        },
+      });
       return response.status(200).json(alunos);
     } catch (e) {
       return handleErrors(e, response);
@@ -43,6 +47,9 @@ export default {
       const aluno = await prisma.alunos.findUnique({
         where: {
           id: Number(id),
+        },
+        include: {
+          cursos: true,
         },
       });
 
